@@ -1,0 +1,12 @@
+{
+  "name": "create-libretto",
+  "version": "0.1.0",
+  "description": "Preview and configure Libretto MCP for one coding client",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:InnestiDigital/create-libretto",
+  "engines": { "node": ">=22.13" },
+  "bin": { "create-libretto": "./cli.mjs" },
+  "files": ["cli.mjs", "config.mjs"],
+  "scripts": { "test": "node --test cli.test.mjs" }
+}
