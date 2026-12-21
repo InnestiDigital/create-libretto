@@ -2,6 +2,8 @@
 
 Connect a coding client to Libretto’s remote MCP server. The helper uses Node.js 22.13 or later and makes no network requests. It has no runtime dependencies.
 
+**Install only from the Innesti Digital release archive.** The npm registry package named `create-libretto` belongs to another project. Use the full path to the executable below to select this helper.
+
 Download the [release archive and checksum](https://github.com/InnestiDigital/create-libretto/releases/tag/v0.1.0) into one folder. From that folder, verify the archive. Keep the tool outside your project.
 
 ```sh
