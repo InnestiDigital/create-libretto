@@ -1,25 +1,32 @@
-# create-libretto
+# create-librettocms
 
 Connect a coding client to Libretto’s remote MCP server. The helper uses Node.js 22.13 or later and makes no network requests. It has no runtime dependencies.
 
-**Install only from the Innesti Digital release archive.** The npm registry package named `create-libretto` belongs to another project. Use the full path to the executable below to select this helper.
+## Install the release archive
 
-Download the [release archive and checksum](https://github.com/InnestiDigital/create-libretto/releases/tag/v0.1.0) into one folder. From that folder, verify the archive. Keep the tool outside your project.
+**The npm registry package `create-libretto` belongs to another project.** Starting with version 0.1.1, the Libretto CMS helper and its executable are named `create-librettocms`. Existing `libretto` MCP entries continue to work.
 
-```sh
-shasum -a 256 -c SHA256SUMS
-npm install --prefix "$HOME/.local/libretto-setup" --offline --ignore-scripts --no-audit --no-fund ./create-libretto-0.1.0.tgz
-```
-
-Run from the target project's root. Preview the targets, inspect one client, then explicitly opt in to adding the server.
+Download `create-librettocms-0.1.1.tgz` and `SHA256SUMS` from the [Innesti Digital 0.1.1 release](https://github.com/InnestiDigital/create-libretto/releases/tag/v0.1.1) into one folder. From that folder, verify the checksum and install the helper outside your project.
 
 ```sh
-"$HOME/.local/libretto-setup/node_modules/.bin/create-libretto" mcp configure
-"$HOME/.local/libretto-setup/node_modules/.bin/create-libretto" mcp configure --client cursor
-"$HOME/.local/libretto-setup/node_modules/.bin/create-libretto" mcp configure --client cursor --apply
+shasum -a 256 -c SHA256SUMS &&
+  npm install --prefix "$HOME/.local/librettocms-setup" --offline --ignore-scripts --no-audit --no-fund ./create-librettocms-0.1.1.tgz
 ```
 
-The packaged command is `create-libretto mcp configure`. Use `--help` for options. Detection checks executable names on PATH and common profile directories. It is advisory because a profile can outlive an installation and some editors lack a shell launcher. A named client always targets the file below, even if discovery missed it.
+## Configure a client
+
+Run from the target project's root. The first two commands preview the detected clients and the proposed Cursor change. Run the third only if you want to apply that change.
+
+```sh
+"$HOME/.local/librettocms-setup/node_modules/.bin/create-librettocms" mcp configure
+"$HOME/.local/librettocms-setup/node_modules/.bin/create-librettocms" mcp configure --client cursor
+```
+
+```sh
+"$HOME/.local/librettocms-setup/node_modules/.bin/create-librettocms" mcp configure --client cursor --apply
+```
+
+Use `--help` for options. Detection checks executable names on PATH and common profile directories. It is advisory because a profile can outlive an installation and some editors lack a shell launcher. A named client always targets the file below, even if discovery missed it.
 
 | Client flag and setup reference | Target | Entry |
 | --- | --- | --- |

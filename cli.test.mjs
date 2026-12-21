@@ -26,6 +26,16 @@ function fixture(t) {
   return { home, cwd, run }
 }
 
+test('the package exposes only the Libretto CMS command shown in help', t => {
+  const { run } = fixture(t)
+  const manifest = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+  assert.equal(manifest.name, 'create-librettocms')
+  assert.deepEqual(manifest.bin, { 'create-librettocms': 'cli.mjs' })
+  const help = run('--help')
+  assert.equal(help.status, 0)
+  assert.match(help.stdout, /^create-librettocms mcp configure /)
+})
+
 test('discovery and previews leave both roots unchanged and never run clients', t => {
   const { home, cwd, run } = fixture(t)
   const binary = process.platform === 'win32' ? 'claude.cmd' : 'claude'

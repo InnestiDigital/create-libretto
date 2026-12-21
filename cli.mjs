@@ -5,7 +5,7 @@ import { homedir } from 'node:os'
 import { change, clients, requireSafe, url } from './config.mjs'
 
 const help = [
-  'create-libretto mcp configure [--client NAME] [--apply]',
+  'create-librettocms mcp configure [--client NAME] [--apply]',
   'Clients: claude, cursor, vscode, codex, windsurf',
   'Default: detect clients and preview only. --apply requires one explicit client.',
   'Run from the project root. Windsurf uses its user profile.',
@@ -32,6 +32,7 @@ function read(path) {
 }
 
 function save(path, before, after) {
+  // Share the exclusive write path with the 0.1.0 helper during upgrades.
   const tmp = path + '.create-libretto.tmp'
   writeFileSync(tmp, after, { flag: 'wx', mode: 0o600 })
   try {
