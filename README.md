@@ -2,11 +2,21 @@
 
 Connect a coding client to Libretto’s remote MCP server. The helper uses Node.js 22.13 or later and makes no network requests. It has no runtime dependencies.
 
-## Install the release archive
-
 **The npm registry package `create-libretto` belongs to another project.** Starting with version 0.1.1, the Libretto CMS helper and its executable are named `create-librettocms`. Existing `libretto` MCP entries continue to work.
 
-Download `create-librettocms-0.1.1.tgz` and `SHA256SUMS` from the [Innesti Digital 0.1.1 release](https://github.com/InnestiDigital/create-libretto/releases/tag/v0.1.1) into one folder. From that folder, verify the checksum and install the helper outside your project.
+[Guide and runnable example](https://docs.librettocms.com/developers/create-librettocms) · [Guida ed esempio in italiano](https://docs.librettocms.com/it/developers/create-librettocms)
+
+## Run from npm
+
+From the target project's root, preview the change, then repeat with `--apply` to write it.
+
+```sh
+npx create-librettocms@0.1.1 mcp configure --client cursor
+```
+
+## Install the release archive
+
+Use this for an offline installation. Download `create-librettocms-0.1.1.tgz` and `SHA256SUMS` from the [Innesti Digital 0.1.1 release](https://github.com/InnestiDigital/create-libretto/releases/tag/v0.1.1) into one folder. From that folder, verify the checksum and install the helper outside your project.
 
 ```sh
 shasum -a 256 -c SHA256SUMS &&
@@ -15,7 +25,7 @@ shasum -a 256 -c SHA256SUMS &&
 
 ## Configure a client
 
-Run from the target project's root. The first two commands preview the detected clients and the proposed Cursor change. Run the third only if you want to apply that change.
+With the archive installed, run from the target project's root. The first two commands preview the detected clients and the proposed Cursor change. Run the third only if you want to apply that change.
 
 ```sh
 "$HOME/.local/librettocms-setup/node_modules/.bin/create-librettocms" mcp configure
